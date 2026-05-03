@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="${HOME}/.cache/firecracker-agent/firecracker"
+ROOT="${HOME}/.cache/pydantic-ai-sandboxed-tools/firecracker"
 mkdir -p "${ROOT}"
 cd "${ROOT}"
 

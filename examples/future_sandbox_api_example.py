@@ -6,7 +6,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pydantic_ai import Agent
 
-from firecracker_agent.sandbox.runtime import SandboxConfig, init_sandbox
+from pydantic_ai_sandboxed_tools.sandbox.runtime import SandboxConfig, init_sandbox
 
 
 def log(message: str) -> None:

@@ -6,18 +6,18 @@ import shlex
 import time
 from dataclasses import dataclass
 
-from firecracker_agent.sandbox.base import (
+from pydantic_ai_sandboxed_tools.sandbox.base import (
     ExecResult,
     PathPolicy,
     SandboxBackend,
     SandboxError,
     SessionSpec,
 )
-from firecracker_agent.sandbox.process import check_host_command, run_host_command
+from pydantic_ai_sandboxed_tools.sandbox.process import check_host_command, run_host_command
 
 
 REMOTE_HOST = "claudebox"
-REMOTE_ROOT = "$HOME/.cache/firecracker-agent"
+REMOTE_ROOT = "$HOME/.cache/pydantic-ai-sandboxed-tools"
 
 
 class FirecrackerBackend(SandboxBackend):
@@ -216,7 +216,7 @@ echo "${{GUEST_IP}}"
 
         started = time.perf_counter()
         self._log("[timing] workspace upload starting...")
-        remote_repo = f".cache/firecracker-agent/sessions/{self.id}/import/repo/"
+        remote_repo = f".cache/pydantic-ai-sandboxed-tools/sessions/{self.id}/import/repo/"
         await check_host_command(
             _ssh(
                 self.host,
@@ -329,7 +329,7 @@ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeou
   "cd {workspace}; sync; tar -cf - ." | tar -xf - -C "${{EXPORT_DIR}}"
 """
         await check_host_command(_ssh(self.host, script), timeout_seconds=300)
-        remote_export = f"{self.host}:.cache/firecracker-agent/sessions/{self.id}/export/repo/"
+        remote_export = f"{self.host}:.cache/pydantic-ai-sandboxed-tools/sessions/{self.id}/export/repo/"
         await check_host_command(
             [
                 "rsync",

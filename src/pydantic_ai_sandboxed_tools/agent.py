@@ -5,8 +5,8 @@ from typing import Callable, Sequence
 
 from pydantic_ai import Agent, ModelMessage, RunContext
 
-from firecracker_agent.sandbox.base import SandboxSession, UnsafePathError
-from firecracker_agent.sandbox.runtime import apply_exact_replacement
+from pydantic_ai_sandboxed_tools.sandbox.base import SandboxSession, UnsafePathError
+from pydantic_ai_sandboxed_tools.sandbox.runtime import apply_exact_replacement
 
 
 DEFAULT_INSTRUCTIONS = """

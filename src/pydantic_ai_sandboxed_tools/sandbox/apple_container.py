@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from firecracker_agent.sandbox.oci_cli import OciCliBackend
+from pydantic_ai_sandboxed_tools.sandbox.oci_cli import OciCliBackend
 
 
 class AppleContainerBackend(OciCliBackend):

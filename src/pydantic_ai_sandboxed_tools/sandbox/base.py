@@ -36,7 +36,7 @@ class ExecResult(BaseModel):
 class SessionSpec(BaseModel):
     repo_url: str
     ref: str | None = None
-    image: str = "firecracker-agent-runner:latest"
+    image: str = "pydantic-ai-sandboxed-tools-runner:latest"
     cpus: int = Field(default=2, ge=1)
     memory: str = "4G"
     workspace: str = "/workspace/repo"

@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from firecracker_agent.sandbox.apple_container import AppleContainerBackend
-from firecracker_agent.sandbox.base import SandboxBackend
-from firecracker_agent.sandbox.docker import DockerBackend
-from firecracker_agent.sandbox.firecracker import FirecrackerBackend
-from firecracker_agent.sandbox.remote_docker import RemoteDockerBackend
+from pydantic_ai_sandboxed_tools.sandbox.apple_container import AppleContainerBackend
+from pydantic_ai_sandboxed_tools.sandbox.base import SandboxBackend
+from pydantic_ai_sandboxed_tools.sandbox.docker import DockerBackend
+from pydantic_ai_sandboxed_tools.sandbox.firecracker import FirecrackerBackend
+from pydantic_ai_sandboxed_tools.sandbox.remote_docker import RemoteDockerBackend
 
 
 def get_backend(name: str, *, remote_host: str | None = None) -> SandboxBackend:

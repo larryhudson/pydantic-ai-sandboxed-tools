@@ -1,5 +1,5 @@
 [project]
-name = "firecracker-agent"
+name = "pydantic-ai-sandboxed-tools"
 version = "0.1.0"
 description = "Host-side coding agent with filesystem and shell tools executed in isolated sandboxes."
 readme = "README.md"
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-firecracker-agent = "firecracker_agent.cli:app"
+pydantic-ai-sandboxed-tools = "pydantic_ai_sandboxed_tools.cli:app"
 
 [dependency-groups]
 dev = [

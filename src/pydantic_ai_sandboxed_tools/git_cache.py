@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from firecracker_agent.sandbox.process import check_host_command
+from pydantic_ai_sandboxed_tools.sandbox.process import check_host_command
 
 
 @dataclass(frozen=True)

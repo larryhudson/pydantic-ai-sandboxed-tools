@@ -19,7 +19,7 @@ MODEL = "fireworks:accounts/fireworks/models/minimax-m2p7"
 PROMPT = "Inspect the repository and make the smallest useful change."
 
 SESSION_ID = f"standalone-{uuid.uuid4().hex[:12]}"
-REMOTE_ROOT = "/home/larry/.cache/firecracker-agent-standalone"
+REMOTE_ROOT = "/home/larry/.cache/pydantic-ai-sandboxed-tools-standalone"
 REMOTE_REPO = f"{REMOTE_ROOT}/{SESSION_ID}/repo"
 WORKSPACE = "/workspace/repo"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="${HOME}/.cache/firecracker-agent/firecracker"
+ROOT="${HOME}/.cache/pydantic-ai-sandboxed-tools/firecracker"
 BASE_ROOTFS="$(find "${ROOT}" -maxdepth 1 -type f -name 'ubuntu-*.ext4' ! -name '*-runner.ext4' | sort -V | tail -1)"
 
 if [ -z "${BASE_ROOTFS}" ]; then

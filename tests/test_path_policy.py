@@ -1,6 +1,6 @@
 import pytest
 
-from firecracker_agent.sandbox.base import PathPolicy, UnsafePathError
+from pydantic_ai_sandboxed_tools.sandbox.base import PathPolicy, UnsafePathError
 
 
 def test_resolves_repo_relative_path() -> None:

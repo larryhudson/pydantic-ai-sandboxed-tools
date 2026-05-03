@@ -1,4 +1,4 @@
-from firecracker_agent.config import DEFAULT_MODEL
+from pydantic_ai_sandboxed_tools.config import DEFAULT_MODEL
 
 
 def test_default_model_is_fireworks_minimax() -> None:

@@ -10,12 +10,12 @@ from typing import Annotated, Literal
 from dotenv import load_dotenv
 import typer
 
-from firecracker_agent.agent import run_coding_agent
-from firecracker_agent.config import DEFAULT_MODEL
-from firecracker_agent.git_cache import prepare_local_worktree
-from firecracker_agent.sandbox.base import SessionSpec
-from firecracker_agent.sandbox.factory import get_backend
-from firecracker_agent.session_store import (
+from pydantic_ai_sandboxed_tools.agent import run_coding_agent
+from pydantic_ai_sandboxed_tools.config import DEFAULT_MODEL
+from pydantic_ai_sandboxed_tools.git_cache import prepare_local_worktree
+from pydantic_ai_sandboxed_tools.sandbox.base import SessionSpec
+from pydantic_ai_sandboxed_tools.sandbox.factory import get_backend
+from pydantic_ai_sandboxed_tools.session_store import (
     create_session_record,
     delete_session,
     load_messages,
@@ -43,7 +43,7 @@ def run(
         typer.Option(help="Sandbox backend: docker, apple-container, firecracker, or remote-docker."),
     ] = "docker",
     ref: Annotated[str | None, typer.Option(help="Optional git branch, tag, or SHA.")] = None,
-    image: Annotated[str, typer.Option(help="Runner OCI image.")] = "firecracker-agent-runner:latest",
+    image: Annotated[str, typer.Option(help="Runner OCI image.")] = "pydantic-ai-sandboxed-tools-runner:latest",
     model: Annotated[
         str | None,
         typer.Option(help="Pydantic AI model string. Defaults to AGENT_MODEL or Fireworks MiniMax M2.7."),
@@ -204,8 +204,8 @@ async def _run(
             )
         else:
             await _stop_session(session=session, session_id=session.id, verbose_log=verbose_log)
-            typer.echo(f"\nResume this session with: uv run firecracker-agent resume {session.id} --prompt \"...\"")
-            typer.echo(f"Destroy it with: uv run firecracker-agent destroy {session.id}")
+            typer.echo(f"\nResume this session with: uv run pydantic-ai-sandboxed-tools resume {session.id} --prompt \"...\"")
+            typer.echo(f"Destroy it with: uv run pydantic-ai-sandboxed-tools destroy {session.id}")
 
 
 async def _resume(
@@ -265,8 +265,8 @@ async def _resume(
             )
         else:
             await _stop_session(session=session, session_id=session_id, verbose_log=verbose_log)
-            typer.echo(f"\nResume this session with: uv run firecracker-agent resume {session_id} --prompt \"...\"")
-            typer.echo(f"Destroy it with: uv run firecracker-agent destroy {session_id}")
+            typer.echo(f"\nResume this session with: uv run pydantic-ai-sandboxed-tools resume {session_id} --prompt \"...\"")
+            typer.echo(f"Destroy it with: uv run pydantic-ai-sandboxed-tools destroy {session_id}")
 
 
 async def _destroy(*, session_id: str) -> None:

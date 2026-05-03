@@ -7,16 +7,16 @@ import time
 from typing import Any, Callable, Literal
 import uuid
 
-from firecracker_agent.session_store import (
+from pydantic_ai_sandboxed_tools.session_store import (
     create_session_record,
     delete_session,
     load_session,
     save_session,
     set_session_state,
 )
-from firecracker_agent.sandbox.base import SandboxSession, SessionSpec, UnsafePathError
-from firecracker_agent.sandbox.factory import get_backend
-from firecracker_agent.sandbox.process import check_host_command
+from pydantic_ai_sandboxed_tools.sandbox.base import SandboxSession, SessionSpec, UnsafePathError
+from pydantic_ai_sandboxed_tools.sandbox.factory import get_backend
+from pydantic_ai_sandboxed_tools.sandbox.process import check_host_command
 
 
 SyncPolicy = Literal["manual", "on_close", "never"]

@@ -7,12 +7,12 @@ import time
 import uuid
 from dataclasses import dataclass
 
-from firecracker_agent.sandbox.base import ExecResult, PathPolicy, SandboxBackend, SandboxError, SessionSpec
-from firecracker_agent.sandbox.process import check_host_command, run_host_command
+from pydantic_ai_sandboxed_tools.sandbox.base import ExecResult, PathPolicy, SandboxBackend, SandboxError, SessionSpec
+from pydantic_ai_sandboxed_tools.sandbox.process import check_host_command, run_host_command
 
 
 REMOTE_HOST = "claudebox"
-REMOTE_ROOT = "$HOME/.cache/firecracker-agent"
+REMOTE_ROOT = "$HOME/.cache/pydantic-ai-sandboxed-tools"
 
 
 class RemoteDockerBackend(SandboxBackend):
@@ -67,7 +67,7 @@ class RemoteDockerSession:
                 "-az",
                 "--delete",
                 f"{self.spec.local_workspace_path}/",
-                f"{self.host}:.cache/firecracker-agent/remote-docker-sessions/{self.id}/repo/",
+                f"{self.host}:.cache/pydantic-ai-sandboxed-tools/remote-docker-sessions/{self.id}/repo/",
             ],
             timeout_seconds=300,
         )
@@ -177,7 +177,7 @@ docker run \\
                 "rsync",
                 "-az",
                 "--delete",
-                f"{self.host}:.cache/firecracker-agent/remote-docker-sessions/{self.id}/repo/",
+                f"{self.host}:.cache/pydantic-ai-sandboxed-tools/remote-docker-sessions/{self.id}/repo/",
                 f"{self.spec.local_workspace_path}/",
             ],
             timeout_seconds=300,

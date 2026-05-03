@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 
-from firecracker_agent.sandbox.base import ExecResult, SandboxError
+from pydantic_ai_sandboxed_tools.sandbox.base import ExecResult, SandboxError
 
 
 OUTPUT_LIMIT = 20_000

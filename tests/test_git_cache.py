@@ -1,4 +1,4 @@
-from firecracker_agent.git_cache import cache_key_for_repo
+from pydantic_ai_sandboxed_tools.git_cache import cache_key_for_repo
 
 
 def test_cache_key_is_stable_and_readable() -> None:

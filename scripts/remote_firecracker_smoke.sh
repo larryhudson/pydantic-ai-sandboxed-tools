@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="${HOME}/.cache/firecracker-agent/firecracker"
+ROOT="${HOME}/.cache/pydantic-ai-sandboxed-tools/firecracker"
 SESSION="${1:-smoke}"
-SESSION_DIR="${HOME}/.cache/firecracker-agent/sessions/${SESSION}"
+SESSION_DIR="${HOME}/.cache/pydantic-ai-sandboxed-tools/sessions/${SESSION}"
 mkdir -p "${SESSION_DIR}"
 
 FIRECRACKER="${ROOT}/firecracker"

@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from firecracker_agent.sandbox.base import ExecResult, SessionSpec, UnsafePathError
-from firecracker_agent.sandbox import runtime
-from firecracker_agent.sandbox.runtime import Sandbox, SandboxConfig, apply_exact_replacement
+from pydantic_ai_sandboxed_tools.sandbox.base import ExecResult, SessionSpec, UnsafePathError
+from pydantic_ai_sandboxed_tools.sandbox import runtime
+from pydantic_ai_sandboxed_tools.sandbox.runtime import Sandbox, SandboxConfig, apply_exact_replacement
 
 
 class FakeSession:

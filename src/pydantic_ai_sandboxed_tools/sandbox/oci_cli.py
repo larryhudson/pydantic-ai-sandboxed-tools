@@ -6,8 +6,8 @@ import time
 import uuid
 from dataclasses import dataclass
 
-from firecracker_agent.sandbox.base import ExecResult, PathPolicy, SandboxBackend, SessionSpec
-from firecracker_agent.sandbox.process import check_host_command, run_host_command
+from pydantic_ai_sandboxed_tools.sandbox.base import ExecResult, PathPolicy, SandboxBackend, SessionSpec
+from pydantic_ai_sandboxed_tools.sandbox.process import check_host_command, run_host_command
 
 
 @dataclass

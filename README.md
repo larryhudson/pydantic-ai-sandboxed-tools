@@ -1,4 +1,4 @@
-# firecracker-agent
+# pydantic-ai-sandboxed-tools
 
 Host-side coding agents with sandboxed filesystem and shell tools.
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from pydantic_ai import Agent
 
-from firecracker_agent.sandbox.runtime import SandboxConfig, init_sandbox
+from pydantic_ai_sandboxed_tools.sandbox.runtime import SandboxConfig, init_sandbox
 
 
 def log(message: str) -> None:
@@ -168,7 +168,7 @@ The standalone script assumes:
 The Typer CLI still exists and is useful for end-to-end experiments:
 
 ```bash
-uv run firecracker-agent run \
+uv run pydantic-ai-sandboxed-tools run \
   --backend remote-docker \
   --repo https://github.com/example/repo.git \
   --prompt "Inspect the project and make the smallest useful next change."
@@ -177,8 +177,8 @@ uv run firecracker-agent run \
 Resume or destroy sessions:
 
 ```bash
-uv run firecracker-agent resume <session-id> --prompt "Continue the task."
-uv run firecracker-agent destroy <session-id>
+uv run pydantic-ai-sandboxed-tools resume <session-id> --prompt "Continue the task."
+uv run pydantic-ai-sandboxed-tools destroy <session-id>
 ```
 
 The CLI is older than the `source_path` API and still owns Git cloning/caching through
