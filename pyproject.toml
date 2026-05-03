@@ -1,0 +1,35 @@
+[project]
+name = "firecracker-agent"
+version = "0.1.0"
+description = "Host-side coding agent with filesystem and shell tools executed in isolated sandboxes."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.12",
+    "pydantic-ai>=1.24",
+    "python-dotenv>=1.2",
+    "typer>=0.20",
+]
+
+[project.scripts]
+firecracker-agent = "firecracker_agent.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "pytest-asyncio>=1.3",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.16,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = [".sandbox-sources"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
